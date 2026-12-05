@@ -1,7 +1,10 @@
+
 import { useState } from "react";
 
 function StudentCard(props) {
+
   const [afficher, setAfficher] = useState(false);
+
   function afficherCoordonnees() {
     setAfficher(!afficher);
   }
@@ -10,7 +13,7 @@ function StudentCard(props) {
     <div className="card">
 
       <img
-        src={props.etudiant.studentImage || "/pl.jpg"}
+        src={props.etudiant.studentImage}
         alt="image étudiant"
         width="124"
         height="124"
@@ -21,7 +24,11 @@ function StudentCard(props) {
       </h3>
 
       <p>
-        <strong>Filière :</strong> {props.etudiant.Filiere}
+        <strong>Filière :</strong> {props.etudiant.filiere}
+      </p>
+
+      <p>
+        <strong>Année d'étude :</strong> {props.etudiant.anneeEtude}
       </p>
 
       <p>
@@ -32,12 +39,10 @@ function StudentCard(props) {
         <strong>Ville :</strong> {props.etudiant.ville}
       </p>
 
-      {}
       <button onClick={afficherCoordonnees}>
         {afficher ? "Cacher" : "Afficher"} les coordonnées
       </button>
 
-      {}
       {afficher && (
         <div>
           <p>
@@ -50,13 +55,9 @@ function StudentCard(props) {
         </div>
       )}
 
-      {}
       <div className="boutons">
 
-        <button
-          className="modifier"
-          onClick={() => props.modifierEtudiant(props.etudiant)}
-        >
+        <button onClick={() => props.modifierEtudiant(props.etudiant)}>
           Modifier
         </button>
 
